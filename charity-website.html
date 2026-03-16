@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawHope – Animal Charity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f0;
+    --warm: #f5ede0;
+    --green: #2d6a4f;
+    --green2: #40916c;
+    --green3: #74c69d;
+    --orange: #e07a2f;
+    --orange2: #f4a261;
+    --text: #1f2d1f;
+    --muted: #6b7c6b;
+    --white: #ffffff;
+    --border: rgba(45,106,79,0.15);
+    --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+  body { background:var(--cream); color:var(--text); font-family:'Nunito',sans-serif; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 64px;
+    background:rgba(253,248,240,0.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo { display:flex; align-items:center; gap:10px; }
+  .nav-logo-icon { font-size:1.8rem; }
+  .nav-logo-text { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:900; color:var(--green); }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--green); }
+  .nav-donate {
+    background:var(--orange); color:#fff;
+    padding:11px 28px; border-radius:99px;
+    font-weight:700; font-size:0.85rem; text-decoration:none;
+    transition:all 0.2s; box-shadow:0 4px 16px rgba(224,122,47,0.3);
+  }
+  .nav-donate:hover { background:var(--orange2); transform:translateY(-2px); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; display:flex; align-items:center;
+    padding:120px 64px 80px;
+    position:relative; overflow:hidden;
+    background:linear-gradient(160deg,#e8f5ef 0%,var(--cream) 60%);
+  }
+  .hero-blob {
+    position:absolute; right:-100px; top:50%; transform:translateY(-50%);
+    width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(ellipse,rgba(116,198,157,0.25) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-circles {
+    position:absolute; right:80px; top:50%; transform:translateY(-50%);
+    width:420px; height:420px;
+  }
+  .hero-circles .circle {
+    position:absolute; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:3rem;
+  }
+  .c1 { width:280px;height:280px; top:50%;left:50%;transform:translate(-50%,-50%); background:var(--green); }
+  .c2 { width:140px;height:140px; bottom:-10px;right:0; background:var(--orange); font-size:2rem; }
+  .c3 { width:100px;height:100px; top:0;right:40px; background:var(--green3); font-size:1.5rem; }
+  .c4 { width:80px;height:80px; top:60%;left:0; background:var(--orange2); font-size:1.3rem; }
+
+  .hero-content { position:relative; z-index:1; max-width:600px; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(45,106,79,0.1); border:1px solid rgba(45,106,79,0.2);
+    color:var(--green); padding:8px 18px; border-radius:99px;
+    font-size:0.8rem; font-weight:700; letter-spacing:1px; margin-bottom:28px;
+  }
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(3rem,6vw,5rem); font-weight:900; line-height:1.1;
+    margin-bottom:24px; color:var(--text);
+  }
+  .hero-title span { color:var(--green); }
+  .hero-title em { color:var(--orange); font-style:normal; }
+  .hero-desc { font-size:1.05rem; color:var(--muted); line-height:1.8; max-width:460px; margin-bottom:40px; font-weight:400; }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px; }
+  .btn-green {
+    background:var(--green); color:#fff;
+    padding:15px 36px; border-radius:99px;
+    font-weight:700; font-size:0.9rem; text-decoration:none;
+    transition:all 0.2s; box-shadow:0 6px 24px rgba(45,106,79,0.3);
+  }
+  .btn-green:hover { background:var(--green2); transform:translateY(-2px); }
+  .btn-outline {
+    background:transparent; color:var(--green); border:2px solid var(--green);
+    padding:13px 36px; border-radius:99px;
+    font-weight:700; font-size:0.9rem; text-decoration:none;
+    transition:all 0.2s;
+  }
+  .btn-outline:hover { background:var(--green); color:#fff; }
+  .hero-trust { display:flex; align-items:center; gap:16px; }
+  .trust-avatars { display:flex; }
+  .trust-avatars span {
+    width:40px;height:40px; border-radius:50%; border:3px solid var(--cream);
+    display:flex;align-items:center;justify-content:center; font-size:1.1rem;
+    background:var(--warm); margin-left:-10px;
+  }
+  .trust-avatars span:first-child { margin-left:0; }
+  .trust-text { font-size:0.85rem; color:var(--muted); }
+  .trust-text strong { color:var(--text); }
+
+  /* SECTION COMMONS */
+  section { padding:100px 64px; }
+  .section-tag-green {
+    display:inline-block; color:var(--green); font-size:0.75rem; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase; margin-bottom:12px;
+  }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:900; margin-bottom:16px; line-height:1.15; }
+  .section-desc { color:var(--muted); max-width:480px; line-height:1.7; }
+
+  /* MISSION */
+  .mission { background:var(--white); }
+  .mission-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .mission-visual {
+    position:relative; display:flex; flex-direction:column; gap:16px;
+  }
+  .m-card {
+    background:var(--warm); border-radius:20px; padding:28px;
+    display:flex; align-items:center; gap:20px;
+    border:1px solid var(--border);
+    transition:transform 0.3s;
+  }
+  .m-card:hover { transform:translateX(8px); }
+  .m-card-icon { font-size:2.5rem; flex-shrink:0; }
+  .m-card-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--green); }
+  .m-card-label { color:var(--muted); font-size:0.85rem; font-weight:600; }
+  .m-accent {
+    position:absolute; top:-20px; right:-20px;
+    background:var(--orange); color:#fff; border-radius:16px;
+    padding:16px 20px; font-weight:700; font-size:0.85rem; text-align:center;
+    box-shadow:0 8px 24px rgba(224,122,47,0.3);
+  }
+  .m-accent div { font-size:1.8rem; font-family:'Playfair Display',serif; font-weight:900; }
+
+  /* PROGRAMS */
+  .programs { background:var(--cream); }
+  .prog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+  .prog-card {
+    background:var(--white); border-radius:20px; overflow:hidden;
+    border:1px solid var(--border); transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .prog-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(45,106,79,0.12); }
+  .prog-banner {
+    height:140px; display:flex; align-items:center; justify-content:center;
+    font-size:4rem; position:relative;
+  }
+  .prog-body { padding:28px; }
+  .prog-tag {
+    display:inline-block; padding:4px 12px; border-radius:99px;
+    font-size:0.72rem; font-weight:700; letter-spacing:1px;
+    text-transform:uppercase; margin-bottom:12px;
+  }
+  .prog-title { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; margin-bottom:10px; }
+  .prog-desc { color:var(--muted); font-size:0.88rem; line-height:1.6; }
+  .prog-link {
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--green); font-weight:700; font-size:0.85rem;
+    text-decoration:none; margin-top:18px; transition:gap 0.2s;
+  }
+  .prog-link:hover { gap:10px; }
+
+  /* DONATE */
+  .donate { background:var(--green); color:#fff; text-align:center; }
+  .donate .section-title { color:#fff; }
+  .donate .section-desc { color:rgba(255,255,255,0.7); margin:0 auto 48px; }
+  .donate-amounts { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
+  .donate-amount {
+    padding:14px 32px; border-radius:99px; font-weight:700; font-size:1.1rem;
+    border:2px solid rgba(255,255,255,0.3); color:#fff; cursor:pointer;
+    transition:all 0.2s; background:transparent;
+  }
+  .donate-amount:hover, .donate-amount.active {
+    background:#fff; color:var(--green); border-color:#fff;
+    box-shadow:0 4px 20px rgba(255,255,255,0.2);
+  }
+  .donate-impact { color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:32px; min-height:24px; }
+  .btn-donate {
+    background:var(--orange); color:#fff;
+    padding:18px 56px; border-radius:99px;
+    font-weight:700; font-size:1rem; text-decoration:none;
+    box-shadow:0 8px 30px rgba(224,122,47,0.4);
+    transition:all 0.2s; display:inline-block;
+  }
+  .btn-donate:hover { background:var(--orange2); transform:translateY(-2px); }
+
+  /* ANIMALS */
+  .animals { background:var(--warm); }
+  .animals-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; }
+  .animals-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .animal-card {
+    background:var(--white); border-radius:20px; overflow:hidden;
+    border:1px solid var(--border); transition:transform 0.3s, box-shadow 0.3s;
+    text-align:center;
+  }
+  .animal-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.1); }
+  .animal-face { font-size:5rem; padding:32px 20px 12px; }
+  .animal-body { padding:0 20px 24px; }
+  .animal-name { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; margin-bottom:4px; }
+  .animal-breed { color:var(--muted); font-size:0.78rem; font-weight:600; margin-bottom:14px; }
+  .animal-btn {
+    display:block; background:var(--green); color:#fff;
+    padding:10px; border-radius:99px; font-weight:700; font-size:0.8rem;
+    text-decoration:none; transition:background 0.2s;
+  }
+  .animal-btn:hover { background:var(--green2); }
+
+  /* FOOTER */
+  footer {
+    background:#1a2e1a; color:rgba(255,255,255,0.7);
+    padding:60px 64px 30px;
+  }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; margin-bottom:48px; }
+  .footer-logo-wrap { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .footer-logo-text { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:900; color:#fff; }
+  .footer-about { font-size:0.88rem; line-height:1.7; max-width:280px; }
+  .footer-heading { color:#fff; font-weight:700; font-size:0.9rem; letter-spacing:1px; margin-bottom:16px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--green3); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:24px; display:flex; justify-content:space-between; font-size:0.82rem; }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity:1; transform:none; }
+
+  @media(max-width:768px) {
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    section { padding:70px 24px; }
+    .hero { padding:120px 24px 60px; }
+    .hero-circles { display:none; }
+    .mission-grid, .footer-top { grid-template-columns:1fr; gap:40px; }
+    .prog-grid { grid-template-columns:1fr; }
+    .animals-grid { grid-template-columns:repeat(2,1fr); }
+    .animals-header { flex-direction:column; gap:16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🐾</div>
+    <div class="nav-logo-text">PawHope</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#animals">Animals</a></li>
+    <li><a href="#donate">Donate</a></li>
+  </ul>
+  <a href="#donate" class="nav-donate">💛 Donate Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🐾 Registered Animal Charity</div>
+    <h1 class="hero-title">Every Animal<br>Deserves a<br><em>Loving</em> <span>Home.</span></h1>
+    <p class="hero-desc">PawHope rescues, rehabilitates, and rehomes animals in need. Together we can give them the second chance they deserve.</p>
+    <div class="hero-btns">
+      <a href="#animals" class="btn-green">Adopt an Animal</a>
+      <a href="#programs" class="btn-outline">Our Programs</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <span>🐶</span><span>🐱</span><span>🐰</span><span>🦜</span>
+      </div>
+      <div class="trust-text">Over <strong>4,800 animals</strong> rehomed since 2015</div>
+    </div>
+  </div>
+  <div class="hero-circles">
+    <div class="circle c1">🐾</div>
+    <div class="circle c2">🐶</div>
+    <div class="circle c3">🐱</div>
+    <div class="circle c4">🕊️</div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-grid">
+    <div class="reveal">
+      <span class="section-tag-green">Who We Are</span>
+      <h2 class="section-title">A Voice for the Voiceless</h2>
+      <p class="section-desc" style="margin-bottom:24px">We believe every animal — regardless of species, age, or condition — deserves care, love, and a permanent home. Since 2015, PawHope has been on the frontlines of animal welfare.</p>
+      <p class="section-desc">From rescue operations to rehabilitation programs and community education, our team of 120+ volunteers works tirelessly every single day.</p>
+    </div>
+    <div class="mission-visual reveal">
+      <div class="m-accent">
+        <div>98%</div>
+        Placement Rate
+      </div>
+      <div class="m-card">
+        <div class="m-card-icon">🐾</div>
+        <div>
+          <div class="m-card-num">4,800+</div>
+          <div class="m-card-label">Animals Rehomed</div>
+        </div>
+      </div>
+      <div class="m-card">
+        <div class="m-card-icon">🏥</div>
+        <div>
+          <div class="m-card-num">12,000+</div>
+          <div class="m-card-label">Vet Treatments Provided</div>
+        </div>
+      </div>
+      <div class="m-card">
+        <div class="m-card-icon">👥</div>
+        <div>
+          <div class="m-card-num">120+</div>
+          <div class="m-card-label">Active Volunteers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div style="text-align:center">
+    <span class="section-tag-green">What We Do</span>
+    <h2 class="section-title">Our Programs</h2>
+    <p class="section-desc" style="margin:0 auto">Comprehensive care from rescue to forever home — powered by compassion.</p>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-card reveal">
+      <div class="prog-banner" style="background:linear-gradient(135deg,#d4edda,#a8e6cf)">🚨</div>
+      <div class="prog-body">
+        <div class="prog-tag" style="background:rgba(45,106,79,0.12);color:var(--green)">Rescue</div>
+        <div class="prog-title">Emergency Animal Rescue</div>
+        <div class="prog-desc">24/7 rapid response teams deployed to rescue animals from abuse, neglect, natural disasters, and dangerous environments.</div>
+        <a href="#" class="prog-link">Learn more →</a>
+      </div>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-banner" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">🏥</div>
+      <div class="prog-body">
+        <div class="prog-tag" style="background:rgba(224,122,47,0.12);color:var(--orange)">Medical</div>
+        <div class="prog-title">Rehabilitation & Vet Care</div>
+        <div class="prog-desc">Full veterinary services including surgery, nutrition therapy, behavioral rehabilitation, and trauma recovery programs.</div>
+        <a href="#" class="prog-link">Learn more →</a>
+      </div>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-banner" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">🏡</div>
+      <div class="prog-body">
+        <div class="prog-tag" style="background:rgba(63,81,181,0.12);color:#3f51b5">Adoption</div>
+        <div class="prog-title">Forever Home Placement</div>
+        <div class="prog-desc">Careful screening, matching, and post-adoption support to ensure every animal finds the perfect family for life.</div>
+        <a href="#" class="prog-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANIMALS -->
+<section class="animals" id="animals">
+  <div class="animals-header">
+    <div>
+      <span class="section-tag-green">Ready for Adoption</span>
+      <h2 class="section-title">Meet Our Animals</h2>
+    </div>
+    <a href="#" class="btn-outline">View All Animals →</a>
+  </div>
+  <div class="animals-grid">
+    <div class="animal-card reveal">
+      <div class="animal-face">🐕</div>
+      <div class="animal-body">
+        <div class="animal-name">Biscuit</div>
+        <div class="animal-breed">Golden Retriever · 2 yrs</div>
+        <a href="#" class="animal-btn">Adopt Me 🐾</a>
+      </div>
+    </div>
+    <div class="animal-card reveal">
+      <div class="animal-face">🐈</div>
+      <div class="animal-body">
+        <div class="animal-name">Luna</div>
+        <div class="animal-breed">Domestic Shorthair · 1 yr</div>
+        <a href="#" class="animal-btn">Adopt Me 🐾</a>
+      </div>
+    </div>
+    <div class="animal-card reveal">
+      <div class="animal-face">🐇</div>
+      <div class="animal-body">
+        <div class="animal-name">Snowball</div>
+        <div class="animal-breed">Holland Lop · 3 yrs</div>
+        <a href="#" class="animal-btn">Adopt Me 🐾</a>
+      </div>
+    </div>
+    <div class="animal-card reveal">
+      <div class="animal-face">🦜</div>
+      <div class="animal-body">
+        <div class="animal-name">Mango</div>
+        <div class="animal-breed">Sun Conure · 5 yrs</div>
+        <a href="#" class="animal-btn">Adopt Me 🐾</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <span class="section-tag-green" style="color:var(--green3)">Make a Difference</span>
+  <h2 class="section-title">Your Donation<br>Changes Lives</h2>
+  <p class="section-desc">Every dollar goes directly to animal care, rescue operations, and rehabilitation. No overhead bloat.</p>
+  <div class="donate-amounts">
+    <button class="donate-amount" onclick="setDonate(this,'$10','feeds 5 animals for a week')">$10</button>
+    <button class="donate-amount active" onclick="setDonate(this,'$25','covers one vet check-up')">$25</button>
+    <button class="donate-amount" onclick="setDonate(this,'$50','sponsors an animal for a month')">$50</button>
+    <button class="donate-amount" onclick="setDonate(this,'$100','funds an emergency rescue')">$100</button>
+  </div>
+  <div class="donate-impact" id="donateImpact">✨ $25 covers one full veterinary check-up</div>
+  <a href="#" class="btn-donate">💛 Donate Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-wrap">
+        <span style="font-size:1.8rem">🐾</span>
+        <div class="footer-logo-text">PawHope</div>
+      </div>
+      <p class="footer-about">Dedicated to rescuing, rehabilitating, and rehoming animals in need since 2015. Every animal deserves love.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Programs</a></li>
+        <li><a href="#">Adopt an Animal</a></li>
+        <li><a href="#">Volunteer</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 456 Hope Lane, City</a></li>
+        <li><a href="#">📞 (555) 123-4567</a></li>
+        <li><a href="#">✉️ hello@pawhope.org</a></li>
+        <li><a href="#">🌐 www.pawhope.org</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 PawHope Animal Charity. Registered Nonprofit.</span>
+    <span>Made with ❤️ for animals everywhere</span>
+  </div>
+</footer>
+
+<script>
+  function setDonate(el, amount, impact) {
+    document.querySelectorAll('.donate-amount').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('donateImpact').textContent = `✨ ${amount} ${impact}`;
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
